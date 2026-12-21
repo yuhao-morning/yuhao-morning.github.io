@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>余浩的个人主页</title>
+<meta name="description" content="Hao Yu: geometric topology, topological quantum field theory, reinforcement learning, generalization theory of neural networks, AI for Science.">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+:root{
+  --ink:#1c1a17;
+  --ink-soft:#4a453e;
+  --ink-faint:#8b8478;
+  --paper:#fbf9f5;
+  --paper-2:#f3efe7;
+  --line:#e0d9cc;
+  --accent:#8a3324;
+  --accent-soft:#b46a4f;
+  --serif:'EB Garamond','Noto Serif SC',Georgia,'Times New Roman',serif;
+  --sans:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:300;font-size:15.5px;line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:#e8d9c9}
+
+.wrap{max-width:1340px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:300px 1fr;gap:72px}
+
+/* ---------- sidebar ---------- */
+aside{padding:64px 0 40px;position:relative}
+aside .inner{position:sticky;top:56px}
+.mono{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+h1{font-family:var(--serif);font-size:42px;line-height:1.05;font-weight:500;margin:14px 0 6px;letter-spacing:-.01em}
+.role{font-size:14.5px;color:var(--ink-soft);margin:0 0 2px}
+.affil{font-size:13.5px;color:var(--ink-faint);margin:0 0 26px}
+.contact{display:flex;flex-direction:column;gap:7px;font-size:13.5px;margin-bottom:26px}
+.contact a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;transition:.2s}
+.contact a:hover{color:var(--accent);border-bottom-color:var(--accent-soft)}
+.contact .k{color:var(--ink-faint);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block}
+nav{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:20px}
+nav a{font-size:13px;letter-spacing:.02em;color:var(--ink-soft);text-decoration:none;padding:5px 0 5px 0;transition:.18s;display:flex;gap:9px;align-items:baseline}
+nav a::before{content:"";width:14px;height:1px;background:var(--line);display:inline-block;transition:.18s;flex:none;margin-bottom:4px}
+nav a:hover{color:var(--accent)}
+nav a:hover::before{background:var(--accent);width:22px}
+
+/* ---------- main ---------- */
+main{padding:64px 0 100px;min-width:0}
+section{margin-bottom:64px;scroll-margin-top:28px}
+h2{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 22px;display:flex;align-items:center;gap:16px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+p{margin:0 0 16px;color:var(--ink-soft);max-width:74ch}
+p strong{font-weight:500;color:var(--ink)}
+.lead{font-family:var(--serif);font-size:21.5px;line-height:1.6;color:var(--ink);max-width:64ch;margin-bottom:24px}
+
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.interests span{font-size:12px;letter-spacing:.02em;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:4px 13px;background:#fff}
+
+/* publication list */
+.group{margin-bottom:34px}
+.group:last-child{margin-bottom:0}
+.group h3{font-family:var(--serif);font-size:17px;font-weight:500;margin:0 0 14px;color:var(--ink);letter-spacing:.01em}
+.group h3 em{font-style:normal;color:var(--ink-faint);font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-left:10px}
+ol.pubs{list-style:none;margin:0;padding:0}
+ol.pubs li{display:grid;grid-template-columns:46px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+ol.pubs li:first-child{border-top:none}
+ol.pubs .yr{font-size:12px;color:var(--ink-faint);font-variant-numeric:tabular-nums;padding-top:3px;letter-spacing:.02em}
+.t{font-family:var(--serif);font-size:16.5px;line-height:1.42;color:var(--ink);display:block;margin-bottom:3px}
+.a{font-size:13px;color:var(--ink-faint);display:block;margin-bottom:5px}
+.a b{font-weight:500;color:var(--ink-soft)}
+.v{font-size:13px;color:var(--ink-soft);display:block;font-style:italic}
+.links{display:flex;gap:9px;flex-wrap:wrap;margin-top:7px}
+.links a{font-size:11px;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--accent);border:1px solid #e3cdc1;background:#fdf8f4;padding:2.5px 9px;border-radius:3px;transition:.18s}
+.links a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6b5322;background:#f6edda;border:1px solid #e8dcc0;border-radius:3px;padding:1.5px 7px;margin-left:7px;vertical-align:2px}
+
+/* cv timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:18px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.tl li:first-child{border-top:none}
+.tl .when{font-size:12px;color:var(--ink-faint);font-variant-numeric:tabular-nums;padding-top:2px}
+.tl .what b{font-weight:500;color:var(--ink)}
+.tl .what span{color:var(--ink-faint);font-size:12.5px;display:block}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px}
+footer{border-top:1px solid var(--line);padding:26px 0 60px;font-size:12px;color:var(--ink-faint);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 22px}
+  aside{padding:44px 0 10px}
+  aside .inner{position:static}
+  h1{font-size:34px}
+  main{padding:30px 0 70px}
+  .two{grid-template-columns:1fr}
+  ol.pubs li{grid-template-columns:1fr;gap:0}
+  ol.pubs .yr{padding-top:0;margin-bottom:2px}
+  .tl li{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<aside>
+  <div class="inner">
+    <div class="mono">Mathematics · Machine Learning</div>
+    <h1>Hao&nbsp;Yu</h1>
+    <p class="role">Senior AI Researcher II</p>
+    <p class="affil">TalkDesk Beijing Research Center</p>
+
+    <div class="contact">
+      <div><span class="k">Email</span><a href="mailto:dustless2014@163.com">dustless2014@163.com</a></div>
+      <div><span class="k">Based in</span>Beijing, China</div>
+      <div><span class="k">Code &amp; notes</span><a href="https://github.com/yuhao-morning/yuhao" target="_blank" rel="noopener">github.com/yuhao-morning</a></div>
+      <div><span class="k">Preprints</span><a href="https://arxiv.org/search/?searchtype=author&amp;query=Yu%2C+Hao" target="_blank" rel="noopener">arXiv author search</a></div>
+    </div>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#publications">Publications</a>
+      <a href="#notes">Lecture notes</a>
+      <a href="#patents">Patents</a>
+      <a href="#background">Background</a>
+      <a href="#honors">Honors</a>
+    </nav>
+  </div>
+</aside>
+
+<main>
+
+<section id="about">
+  <h2>About</h2>
+  <p class="lead">I work on both sides of the line between mathematics and machine learning — on geometric topology and quantum field theory on one side, on reinforcement learning and the mathematical foundations of neural networks on the other.</p>
+
+  <p>I am a Senior AI Researcher at TalkDesk Beijing Research Center. Before that I was a research scientist at Qiyuan Lab (Fundamental Theory Center), and I have worked on natural language processing, reinforcement learning and large-scale machine learning at Huginn, OPPO Research Institute, Qutoutiao and Baidu's Institute of Deep Learning.</p>
+
+  <p>On the mathematical side I study geometric chains, orbifolds with corners, and the operadic structures that underlie quantum field theory and string theory, and more recently additive number theory. On the learning side I am interested in why overparameterized networks generalize — what double descent actually is, how credit can be assigned from comparisons alone in multi-step reinforcement learning, and whether equivariant graph models can carry interatomic potentials faithfully. My longer-term programme concerns circuit lower bounds, approached through counting-and-cancellation methods.</p>
+
+  <p>Ph.D. in Mathematics and Applied Mathematics, University of Minnesota–Twin Cities (advisor A. A. Voronov); B.S. in Mathematics and Applied Mathematics, University of Science and Technology of China.</p>
+
+  <div class="interests">
+    <span>Geometric chains &amp; orbifolds</span>
+    <span>Topological quantum field theory</span>
+    <span>Operads &amp; higher algebra</span>
+    <span>Additive number theory</span>
+    <span>Reinforcement learning</span>
+    <span>Generalization &amp; double descent</span>
+    <span>Large language models</span>
+    <span>AI for Science</span>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+
+  <!-- ===== Geometry & Mathematical Physics ===== -->
+  <div class="group">
+    <h3>Geometry, topology &amp; mathematical physics <em>9</em></h3>
+    <ol class="pubs">
+      <li>
+        <div class="yr">2026</div>
+        <div>
+          <span class="t">Geometric cochains and cubical cochains: on a conjecture of Friedman, Medina-Mardones and Sinha</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Preprint · math.GT</span>
+          <div class="links"><a href="https://arxiv.org/abs/2612.07649" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2026</div>
+        <div>
+          <span class="t">Hyperbolic string vertices as geometric chains</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Preprint · math.GT</span>
+          <div class="links"><a href="https://arxiv.org/abs/2611.20615" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2026</div>
+        <div>
+          <span class="t">Gluing geometric chains of manifolds and orbifolds with corners</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Preprint · math.GT</span>
+          <div class="links"><a href="https://arxiv.org/abs/2611.15551" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2026</div>
+        <div>
+          <span class="t">Triangulation of orbifolds with corners</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Preprint · math.GT</span>
+          <div class="links"><a href="https://arxiv.org/abs/2610.31001" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2026</div>
+        <div>
+          <span class="t">Geometric chains of orbifolds with corners and singular homology</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Preprint, 76 pp. · math.GT</span>
+          <div class="links"><a href="https://arxiv.org/abs/2610.28446" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2021</div>
+        <div>
+          <span class="t">The equivalence between Feynman transform and Verdier duality</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Journal of Homotopy and Related Structures 16, 427–449</span>
+          <div class="links">
+            <a href="https://doi.org/10.1007/s40062-021-00286-4" target="_blank" rel="noopener">DOI</a>
+            <a href="https://arxiv.org/abs/1610.09439" target="_blank" rel="noopener">arXiv</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2020</div>
+        <div>
+          <span class="t">On a new geometric homology theory and an application in categorical Gromov–Witten theory</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Preprint · math.AT</span>
+          <div class="links"><a href="https://arxiv.org/abs/2004.07698" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2020</div>
+        <div>
+          <span class="t">A very simple estimate of rational homological dimension of moduli spaces of Riemann surfaces with boundary and marked points</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Preprint · math.QA</span>
+          <div class="links"><a href="https://arxiv.org/abs/2003.11203" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2012</div>
+        <div>
+          <span class="t">Topological Quantum Field Theory in Two Dimensions: BV Algebra, Quantum Master Equation, etc.</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Monograph · LAP LAMBERT Academic Publishing</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- ===== Number theory ===== -->
+  <div class="group">
+    <h3>Number theory <em>1</em></h3>
+    <ol class="pubs">
+      <li>
+        <div class="yr">2026</div>
+        <div>
+          <span class="t">Goldbach–Linnik and binary Hua–Goldbach problems with almost equal primes under GRH</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Preprint · math.NT</span>
+          <div class="links"><a href="https://arxiv.org/abs/2612.07562" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- ===== Machine learning ===== -->
+  <div class="group">
+    <h3>Machine learning &amp; AI for Science <em>7</em></h3>
+    <ol class="pubs">
+      <li>
+        <div class="yr">2026</div>
+        <div>
+          <span class="t">Ordinal credit assignment: multi-step reinforcement learning from comparisons alone</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Preprint · cs.LG</span>
+          <div class="links"><a href="https://arxiv.org/abs/2605.06375" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2025</div>
+        <div>
+          <span class="t">The mathematical theory of double descent as shrinkage, not overfitting: matching bounds for path-regularized multilayer neural networks</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Preprint, 54 pp. · submitted</span>
+          <div class="links"><a href="https://arxiv.org/abs/2503.02129" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2025</div>
+        <div>
+          <span class="t">Path regularization: a near optimal and complete generalization theory for multilayer neural networks and the double descent phenomenon</span>
+          <span class="a"><b>Hao Yu</b></span>
+          <span class="v">Preprint · submitted to JMLR</span>
+          <div class="links"><a href="https://arxiv.org/abs/2503.02129" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2024</div>
+        <div>
+          <span class="t">ZooPFL: exploring black-box foundation models for personalized federated learning<span class="badge">Outstanding paper award</span></span>
+          <span class="a">Wang Lu, <b>Hao Yu</b>, Jindong Wang, Damien Teney, Haohan Wang, Yao Zhu, Yiqiang Chen, Qiang Yang, Xing Xie, Xiangyang Ji</span>
+          <span class="v">FL@FM-NeurIPS 2024 · Lecture Notes in Computer Science, Springer, 19–35 · accepted by IEEE TNNLS</span>
+          <div class="links">
+            <a href="https://doi.org/10.1007/978-3-031-82240-7_2" target="_blank" rel="noopener">DOI</a>
+            <a href="https://federated-learning.org/fl@fm-neurips-2024/" target="_blank" rel="noopener">Workshop</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2024</div>
+        <div>
+          <span class="t">Variance-enlarged Poisson learning for graph-based semi-supervised learning with extremely sparse labeled data</span>
+          <span class="a">Xiong Zhou, <b>Hao Yu</b>, et al.</span>
+          <span class="v">ICLR 2024</span>
+          <div class="links"><a href="https://openreview.net/forum?id=yeVBMDAwy" target="_blank" rel="noopener">OpenReview</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2026</div>
+        <div>
+          <span class="t">Cross-scale prediction of oxidation behavior of uranium alloys based on deep learning</span>
+          <span class="a">Wanying Zhang, <b>Hao Yu</b>, et al.</span>
+          <span class="v">Computational Materials Science</span>
+          <div class="links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0927025625007657" target="_blank" rel="noopener">ScienceDirect</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="yr">2026</div>
+        <div>
+          <span class="t">Decoupling energy, force and virial learning in equivariant graph neural network interatomic potentials</span>
+          <span class="a">Jianwei Wang, <b>Hao Yu</b> (corresponding), et al.</span>
+          <span class="v">Preprint</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="notes">
+  <h2>Lecture notes</h2>
+  <ol class="pubs">
+    <li>
+      <div class="yr">80 pp</div>
+      <div>
+        <span class="t">Random Matrix, Noncommutative Probability and Applications in Statistics</span>
+        <span class="v">Lecture notes</span>
+      </div>
+    </li>
+    <li>
+      <div class="yr">200 pp</div>
+      <div>
+        <span class="t">Infinite-Dimensional MCMC and Bayesian Nonparametrics</span>
+        <span class="v">Lecture notes</span>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="patents">
+  <h2>Patents</h2>
+  <ol class="pubs">
+    <li>
+      <div class="yr">Granted</div>
+      <div>
+        <span class="t">Method and apparatus for website browsing and information acquisition based on multi-modal information understanding</span>
+        <span class="a">with Jian Wang</span>
+      </div>
+    </li>
+    <li>
+      <div class="yr">Granted</div>
+      <div>
+        <span class="t">Method, medium and device for matching service providers and service demanders</span>
+        <span class="a">with Jian Wang</span>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="background">
+  <h2>Background</h2>
+
+  <div class="group">
+    <h3>Education</h3>
+    <ul class="tl">
+      <li><div class="when">2005 – 2011</div><div class="what"><b>Ph.D., Mathematics &amp; Applied Mathematics</b><span>University of Minnesota–Twin Cities · advisor A. A. Voronov</span></div></li>
+      <li><div class="when">2001 – 2005</div><div class="what"><b>B.S., Mathematics &amp; Applied Mathematics</b><span>University of Science and Technology of China</span></div></li>
+    </ul>
+  </div>
+
+  <div class="group">
+    <h3>Experience</h3>
+    <ul class="tl">
+      <li><div class="when">2026 – now</div><div class="what"><b>Senior AI Researcher II</b><span>TalkDesk Beijing Research Center</span></div></li>
+      <li><div class="when">2023 – 2026</div><div class="what"><b>Research Scientist</b><span>Qiyuan Lab, Fundamental Theory Center</span></div></li>
+      <li><div class="when">2021 – 2022</div><div class="what"><b>Senior AI Algorithm Engineer</b><span>Huginn</span></div></li>
+      <li><div class="when">2019 – 2021</div><div class="what"><b>Senior NLP Algorithm Engineer</b><span>OPPO Research Institute</span></div></li>
+      <li><div class="when">2016 – 2019</div><div class="what"><b>Architect</b><span>Qutoutiao, Data &amp; User Growth Center</span></div></li>
+      <li><div class="when">2015 – 2016</div><div class="what"><b>Senior Research Engineer</b><span>Baidu Institute of Deep Learning</span></div></li>
+      <li><div class="when">2011 – 2014</div><div class="what"><b>Senior Research Scientist</b><span>Peraglobal Research Institute</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="honors">
+  <h2>Honors &amp; service</h2>
+  <div class="two">
+    <ul class="tl">
+      <li><div class="when">Reviewer</div><div class="what">ICML, NeurIPS</div></li>
+      <li><div class="when">Finalist</div><div class="what">Alibaba Global Mathematics Competition</div></li>
+      <li><div class="when">Fellowship</div><div class="what">Graduate Fellowship, University of Minnesota</div></li>
+      <li><div class="when">MCM</div><div class="what">Meritorious Winner (USA)</div></li>
+      <li><div class="when">CUMCM</div><div class="what">Second Prize, China</div></li>
+    </ul>
+    <ul class="tl">
+      <li><div class="when">CMO</div><div class="what">Silver Medal, National Winter Camp</div></li>
+      <li><div class="when">League</div><div class="what">First Prize, National High-School Mathematics League (3×)</div></li>
+      <li><div class="when">NOI</div><div class="what">First Prize, National Olympiad in Informatics</div></li>
+      <li><div class="when">Scholarship</div><div class="what">Huawei &amp; Distinguished Freshman, USTC</div></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Hao Yu</div>
+  <div><a href="https://github.com/yuhao-morning/yuhao" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">Source on GitHub</a></div>
+</footer>
+
+</main>
+</div>
+</body>
+</html>
